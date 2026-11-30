@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | MediCare</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/patient/style.css') }}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-heartbeat logo"></i>
+            <span>MediCare</span>
+        </div>
+
+        <div class="patient-sidebar-profile">
+            <div class="profile-avatar">PT</div>
+            <div>
+                <h4>Alex Morgan</h4>
+                <p>Patient</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="{{ url_for('patient_dashboard') }}" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('patient_doctors') }}" class="menu-item active">
+                <i class="fas fa-user-doctor"></i>
+                <span>Find Doctors</span>
+            </a>
+
+            <a href="{{ url_for('patient_appointments') }}" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="{{ url_for('patient_prescriptions') }}" class="menu-item">
+                <i class="fas fa-prescription"></i>
+                <span>Prescriptions</span>
+            </a>
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="content-container">
+
+            <!-- NAVBAR -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Find Doctors</h2>
+                        <p>Patient Portal</p>
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="notification-btn">
+                        <i class="far fa-bell"></i>
+                    </button>
+
+                    <div class="navbar-profile">
+                        <div class="profile-avatar small">PT</div>
+                        <div>
+                            <h4>Alex Morgan</h4>
+                            <p>Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE HEADING -->
+            <section class="doctors-heading">
+                <div>
+                    <h1>Find Your Doctor</h1>
+                    <p>Discover and book appointments with trusted specialists.</p>
+                </div>
+            </section>
+
+            <!-- SEARCH SECTION -->
+            <section class="doctor-search-panel">
+
+                <div class="doctor-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text"
+                           id="doctorSearch"
+                           placeholder="Search doctor name or specialty...">
+                </div>
+
+                <select id="specialtyFilter">
+                    <option value="all">All Specialties</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="dermatology">Dermatology</option>
+                    <option value="neurology">Neurology</option>
+                    <option value="orthopedics">Orthopedics</option>
+                    <option value="pediatrics">Pediatrics</option>
+                    <option value="general">General Physician</option>
+                </select>
+
+            </section>
+
+            <!-- DOCTORS SECTION -->
+            <section class="doctors-section">
+
+                <div class="doctors-section-header">
+                    <div>
+                        <h3>Available Doctors</h3>
+                        <p>Choose the right specialist for your health.</p>
+                    </div>
+
+                    <span id="doctorCount">6 Doctors</span>
+                </div>
+
+                <div class="doctors-list-grid" id="doctorGrid">
+
+                    <!-- DOCTOR 1 -->
+                    <div class="doctor-card"
+                         data-name="john smith"
+                         data-specialty="cardiology">
+
+                        <div class="doctor-card-top">
+                            <div class="doctor-avatar blue">
+                                <i class="fas fa-user-doctor"></i>
+                            </div>
+
+                            <span class="available-badge">
+                                <i class="fas fa-circle"></i> Available
+                            </span>
+                        </div>
+
+                        <h3>Dr. John Smith</h3>
+                        <p class="doctor-specialty">Cardiologist</p>
+
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                            <span class="rating-reviews">(120 reviews)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <p><i class="fas fa-clock"></i> 10:00 AM - 4:00 PM</p>
+                            <p><i class="fas fa-hospital"></i> City Medical Center</p>
+                        </div>
+
+                        <div class="doctor-card-footer">
+                            <div class="doctor-fee">
+                                <span>Consultation</span>
+                                <h4>₹500</h4>
+                            </div>
+
+                            <a href="{{ url_for('patient_appointments') }}"
+                               class="book-doctor-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- DOCTOR 2 -->
+                    <div class="doctor-card"
+                         data-name="emily martin"
+                         data-specialty="dermatology">
+
+                        <div class="doctor-card-top">
+                            <div class="doctor-avatar pink">
+                                <i class="fas fa-user-doctor"></i>
+                            </div>
+
+                            <span class="available-badge">
+                                <i class="fas fa-circle"></i> Available
+                            </span>
+                        </div>
+
+                        <h3>Dr. Emily Martin</h3>
+                        <p class="doctor-specialty">Dermatologist</p>
+
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                            <span class="rating-reviews">(98 reviews)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <p><i class="fas fa-clock"></i> 9:00 AM - 3:00 PM</p>
+                            <p><i class="fas fa-hospital"></i> Skin Care Clinic</p>
+                        </div>
+
+                        <div class="doctor-card-footer">
+                            <div class="doctor-fee">
+                                <span>Consultation</span>
+                                <h4>₹400</h4>
+                            </div>
+
+                            <a href="{{ url_for('patient_appointments') }}"
+                               class="book-doctor-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- DOCTOR 3 -->
+                    <div class="doctor-card"
+                         data-name="robert wilson"
+                         data-specialty="neurology">
+
+                        <div class="doctor-card-top">
+                            <div class="doctor-avatar purple">
+                                <i class="fas fa-user-doctor"></i>
+                            </div>
+
+                            <span class="available-badge">
+                                <i class="fas fa-circle"></i> Available
+                            </span>
+                        </div>
+
+                        <h3>Dr. Robert Wilson</h3>
+                        <p class="doctor-specialty">Neurologist</p>
+
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                            <span class="rating-reviews">(85 reviews)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <p><i class="fas fa-clock"></i> 11:00 AM - 5:00 PM</p>
+                            <p><i class="fas fa-hospital"></i> Neuro Health Hospital</p>
+                        </div>
+
+                        <div class="doctor-card-footer">
+                            <div class="doctor-fee">
+                                <span>Consultation</span>
+                                <h4>₹600</h4>
+                            </div>
+
+                            <a href="{{ url_for('patient_appointments') }}"
+                               class="book-doctor-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- DOCTOR 4 -->
+                    <div class="doctor-card"
+                         data-name="sarah johnson"
+                         data-specialty="orthopedics">
+
+                        <div class="doctor-card-top">
+                            <div class="doctor-avatar orange">
+                                <i class="fas fa-user-doctor"></i>
+                            </div>
+
+                            <span class="available-badge">
+                                <i class="fas fa-circle"></i> Available
+                            </span>
+                        </div>
+
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p class="doctor-specialty">Orthopedic</p>
+
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                            <span class="rating-reviews">(110 reviews)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <p><i class="fas fa-clock"></i> 9:30 AM - 2:00 PM</p>
+                            <p><i class="fas fa-hospital"></i> Bone Care Hospital</p>
+                        </div>
+
+                        <div class="doctor-card-footer">
+                            <div class="doctor-fee">
+                                <span>Consultation</span>
+                                <h4>₹550</h4>
+                            </div>
+
+                            <a href="{{ url_for('patient_appointments') }}"
+                               class="book-doctor-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- DOCTOR 5 -->
+                    <div class="doctor-card"
+                         data-name="david brown"
+                         data-specialty="pediatrics">
+
+                        <div class="doctor-card-top">
+                            <div class="doctor-avatar green">
+                                <i class="fas fa-user-doctor"></i>
+                            </div>
+
+                            <span class="available-badge">
+                                <i class="fas fa-circle"></i> Available
+                            </span>
+                        </div>
+
+                        <h3>Dr. David Brown</h3>
+                        <p class="doctor-specialty">Pediatrician</p>
+
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                            <span class="rating-reviews">(90 reviews)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <p><i class="fas fa-clock"></i> 10:00 AM - 6:00 PM</p>
+                            <p><i class="fas fa-hospital"></i> Children's Care Clinic</p>
+                        </div>
+
+                        <div class="doctor-card-footer">
+                            <div class="doctor-fee">
+                                <span>Consultation</span>
+                                <h4>₹350</h4>
+                            </div>
+
+                            <a href="{{ url_for('patient_appointments') }}"
+                               class="book-doctor-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- DOCTOR 6 -->
+                    <div class="doctor-card"
+                         data-name="maya thomas"
+                         data-specialty="general">
+
+                        <div class="doctor-card-top">
+                            <div class="doctor-avatar teal">
+                                <i class="fas fa-user-doctor"></i>
+                            </div>
+
+                            <span class="available-badge">
+                                <i class="fas fa-circle"></i> Available
+                            </span>
+                        </div>
+
+                        <h3>Dr. Maya Thomas</h3>
+                        <p class="doctor-specialty">General Physician</p>
+
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.6</span>
+                            <span class="rating-reviews">(75 reviews)</span>
+                        </div>
+
+                        <div class="doctor-details">
+                            <p><i class="fas fa-clock"></i> 8:00 AM - 1:00 PM</p>
+                            <p><i class="fas fa-hospital"></i> MediCare Clinic</p>
+                        </div>
+
+                        <div class="doctor-card-footer">
+                            <div class="doctor-fee">
+                                <span>Consultation</span>
+                                <h4>₹300</h4>
+                            </div>
+
+                            <a href="{{ url_for('patient_appointments') }}"
+                               class="book-doctor-btn">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- EMPTY RESULT -->
+                <div id="noDoctors" class="no-doctors" style="display:none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No doctors found</h3>
+                    <p>Try another doctor name or specialty.</p>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 MediCare Patient Portal. All rights reserved.</p>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/patient/script.js') }}"></script>
+</body>
+</html>

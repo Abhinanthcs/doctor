@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescriptions | MediCare</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/patient/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <i class="fas fa-heartbeat logo"></i>
+            <span>MediCare</span>
+        </div>
+
+        <div class="patient-sidebar-profile">
+            <div class="profile-avatar">PT</div>
+            <div>
+                <h4>Alex Morgan</h4>
+                <p>Patient</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="{{ url_for('patient_dashboard') }}" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('patient_doctors') }}" class="menu-item">
+                <i class="fas fa-user-doctor"></i>
+                <span>Find Doctors</span>
+            </a>
+
+            <a href="{{ url_for('patient_appointments') }}" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="{{ url_for('patient_prescriptions') }}" class="menu-item active">
+                <i class="fas fa-prescription"></i>
+                <span>Prescriptions</span>
+            </a>
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="content-container">
+
+            <!-- NAVBAR -->
+            <header class="top-navbar">
+
+                <div class="navbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Prescriptions</h2>
+                        <p>Patient Portal</p>
+                    </div>
+
+                </div>
+
+                <div class="navbar-right">
+
+                    <button class="notification-btn">
+                        <i class="far fa-bell"></i>
+                    </button>
+
+                    <div class="navbar-profile">
+                        <div class="profile-avatar small">PT</div>
+
+                        <div>
+                            <h4>Alex Morgan</h4>
+                            <p>Patient</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- HEADING -->
+            <section class="prescription-page-heading">
+
+                <div>
+                    <h1>My Prescriptions</h1>
+                    <p>View your prescribed medications and treatment details.</p>
+                </div>
+
+            </section>
+
+            <!-- STATS -->
+            <section class="prescription-stats-grid">
+
+                <div class="prescription-stat-card">
+                    <div class="prescription-stat-icon blue">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Prescriptions</p>
+                        <h3>5</h3>
+                    </div>
+                </div>
+
+                <div class="prescription-stat-card">
+                    <div class="prescription-stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Active</p>
+                        <h3>3</h3>
+                    </div>
+                </div>
+
+                <div class="prescription-stat-card">
+                    <div class="prescription-stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h3>2</h3>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- PRESCRIPTION LIST -->
+            <section class="prescription-list-section">
+
+                <div class="prescription-list-heading">
+                    <div>
+                        <h3>Prescription History</h3>
+                        <p>Your medications prescribed by doctors.</p>
+                    </div>
+
+                    <span>5 Records</span>
+                </div>
+
+                <div class="prescription-list-grid">
+
+                    <!-- PRESCRIPTION 1 -->
+                    <div class="prescription-card">
+
+                        <div class="prescription-card-header">
+
+                            <div class="prescription-card-icon blue">
+                                <i class="fas fa-file-prescription"></i>
+                            </div>
+
+                            <span class="prescription-status active">
+                                Active
+                            </span>
+
+                        </div>
+
+                        <div class="prescription-doctor-info">
+                            <h3>Dr. John Smith</h3>
+                            <p>Cardiologist</p>
+                        </div>
+
+                        <div class="prescription-meta">
+                            <div>
+                                <i class="fas fa-calendar"></i>
+                                <span>20 Nov 2026</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-hospital"></i>
+                                <span>City Medical Center</span>
+                            </div>
+                        </div>
+
+                        <div class="medicine-section">
+
+                            <h4>
+                                <i class="fas fa-pills"></i>
+                                Medicines
+                            </h4>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Amoxicillin</h5>
+                                    <p>500 mg · 1 capsule</p>
+                                </div>
+                                <span>3 times/day</span>
+                            </div>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Paracetamol</h5>
+                                    <p>500 mg · 1 tablet</p>
+                                </div>
+                                <span>2 times/day</span>
+                            </div>
+
+                        </div>
+
+                        <div class="prescription-card-footer">
+                            <div>
+                                <span>Duration</span>
+                                <strong>5 Days</strong>
+                            </div>
+
+                            <button class="view-prescription-btn"
+                                    data-doctor="Dr. John Smith"
+                                    data-date="20 Nov 2026"
+                                    data-medicines="Amoxicillin 500 mg, Paracetamol 500 mg"
+                                    data-duration="5 Days">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- PRESCRIPTION 2 -->
+                    <div class="prescription-card">
+
+                        <div class="prescription-card-header">
+
+                            <div class="prescription-card-icon pink">
+                                <i class="fas fa-file-prescription"></i>
+                            </div>
+
+                            <span class="prescription-status active">
+                                Active
+                            </span>
+
+                        </div>
+
+                        <div class="prescription-doctor-info">
+                            <h3>Dr. Emily Martin</h3>
+                            <p>Dermatologist</p>
+                        </div>
+
+                        <div class="prescription-meta">
+                            <div>
+                                <i class="fas fa-calendar"></i>
+                                <span>24 Nov 2026</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-hospital"></i>
+                                <span>Skin Care Clinic</span>
+                            </div>
+                        </div>
+
+                        <div class="medicine-section">
+
+                            <h4>
+                                <i class="fas fa-pills"></i>
+                                Medicines
+                            </h4>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Cetirizine</h5>
+                                    <p>10 mg · 1 tablet</p>
+                                </div>
+                                <span>Once/day</span>
+                            </div>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Skin Cream</h5>
+                                    <p>Topical application</p>
+                                </div>
+                                <span>2 times/day</span>
+                            </div>
+
+                        </div>
+
+                        <div class="prescription-card-footer">
+                            <div>
+                                <span>Duration</span>
+                                <strong>7 Days</strong>
+                            </div>
+
+                            <button class="view-prescription-btn"
+                                    data-doctor="Dr. Emily Martin"
+                                    data-date="24 Nov 2026"
+                                    data-medicines="Cetirizine 10 mg, Skin Cream"
+                                    data-duration="7 Days">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- PRESCRIPTION 3 -->
+                    <div class="prescription-card">
+
+                        <div class="prescription-card-header">
+
+                            <div class="prescription-card-icon purple">
+                                <i class="fas fa-file-prescription"></i>
+                            </div>
+
+                            <span class="prescription-status active">
+                                Active
+                            </span>
+
+                        </div>
+
+                        <div class="prescription-doctor-info">
+                            <h3>Dr. Robert Wilson</h3>
+                            <p>Neurologist</p>
+                        </div>
+
+                        <div class="prescription-meta">
+                            <div>
+                                <i class="fas fa-calendar"></i>
+                                <span>26 Nov 2026</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-hospital"></i>
+                                <span>Neuro Health Hospital</span>
+                            </div>
+                        </div>
+
+                        <div class="medicine-section">
+
+                            <h4>
+                                <i class="fas fa-pills"></i>
+                                Medicines
+                            </h4>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Vitamin B Complex</h5>
+                                    <p>1 tablet</p>
+                                </div>
+                                <span>Once/day</span>
+                            </div>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Ibuprofen</h5>
+                                    <p>200 mg · 1 tablet</p>
+                                </div>
+                                <span>As directed</span>
+                            </div>
+
+                        </div>
+
+                        <div class="prescription-card-footer">
+                            <div>
+                                <span>Duration</span>
+                                <strong>10 Days</strong>
+                            </div>
+
+                            <button class="view-prescription-btn"
+                                    data-doctor="Dr. Robert Wilson"
+                                    data-date="26 Nov 2026"
+                                    data-medicines="Vitamin B Complex, Ibuprofen 200 mg"
+                                    data-duration="10 Days">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- PRESCRIPTION 4 -->
+                    <div class="prescription-card">
+
+                        <div class="prescription-card-header">
+
+                            <div class="prescription-card-icon orange">
+                                <i class="fas fa-file-prescription"></i>
+                            </div>
+
+                            <span class="prescription-status completed">
+                                Completed
+                            </span>
+
+                        </div>
+
+                        <div class="prescription-doctor-info">
+                            <h3>Dr. Sarah Johnson</h3>
+                            <p>Orthopedic</p>
+                        </div>
+
+                        <div class="prescription-meta">
+                            <div>
+                                <i class="fas fa-calendar"></i>
+                                <span>10 Oct 2026</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-hospital"></i>
+                                <span>Bone Care Hospital</span>
+                            </div>
+                        </div>
+
+                        <div class="medicine-section">
+
+                            <h4>
+                                <i class="fas fa-pills"></i>
+                                Medicines
+                            </h4>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Calcium Supplement</h5>
+                                    <p>500 mg · 1 tablet</p>
+                                </div>
+                                <span>Once/day</span>
+                            </div>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Diclofenac Gel</h5>
+                                    <p>Topical application</p>
+                                </div>
+                                <span>2 times/day</span>
+                            </div>
+
+                        </div>
+
+                        <div class="prescription-card-footer">
+                            <div>
+                                <span>Duration</span>
+                                <strong>14 Days</strong>
+                            </div>
+
+                            <button class="view-prescription-btn"
+                                    data-doctor="Dr. Sarah Johnson"
+                                    data-date="10 Oct 2026"
+                                    data-medicines="Calcium Supplement 500 mg, Diclofenac Gel"
+                                    data-duration="14 Days">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- PRESCRIPTION 5 -->
+                    <div class="prescription-card">
+
+                        <div class="prescription-card-header">
+
+                            <div class="prescription-card-icon teal">
+                                <i class="fas fa-file-prescription"></i>
+                            </div>
+
+                            <span class="prescription-status completed">
+                                Completed
+                            </span>
+
+                        </div>
+
+                        <div class="prescription-doctor-info">
+                            <h3>Dr. Maya Thomas</h3>
+                            <p>General Physician</p>
+                        </div>
+
+                        <div class="prescription-meta">
+                            <div>
+                                <i class="fas fa-calendar"></i>
+                                <span>15 Sep 2026</span>
+                            </div>
+
+                            <div>
+                                <i class="fas fa-hospital"></i>
+                                <span>MediCare Clinic</span>
+                            </div>
+                        </div>
+
+                        <div class="medicine-section">
+
+                            <h4>
+                                <i class="fas fa-pills"></i>
+                                Medicines
+                            </h4>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>Vitamin C</h5>
+                                    <p>500 mg · 1 tablet</p>
+                                </div>
+                                <span>Once/day</span>
+                            </div>
+
+                            <div class="medicine-item">
+                                <div>
+                                    <h5>ORS</h5>
+                                    <p>Oral solution</p>
+                                </div>
+                                <span>As directed</span>
+                            </div>
+
+                        </div>
+
+                        <div class="prescription-card-footer">
+                            <div>
+                                <span>Duration</span>
+                                <strong>3 Days</strong>
+                            </div>
+
+                            <button class="view-prescription-btn"
+                                    data-doctor="Dr. Maya Thomas"
+                                    data-date="15 Sep 2026"
+                                    data-medicines="Vitamin C 500 mg, ORS"
+                                    data-duration="3 Days">
+                                <i class="fas fa-eye"></i>
+                                View Details
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 MediCare Patient Portal. All rights reserved.</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- PRESCRIPTION MODAL -->
+<div class="prescription-modal" id="prescriptionModal">
+
+    <div class="prescription-modal-content">
+
+        <div class="prescription-modal-header">
+            <h3>Prescription Details</h3>
+
+            <button id="closePrescriptionModal" class="close-prescription-modal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="prescription-modal-body" id="prescriptionModalBody">
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/patient/script.js') }}"></script>
+
+</body>
+</html>

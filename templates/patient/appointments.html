@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | MediCare</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/patient/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <i class="fas fa-heartbeat logo"></i>
+            <span>MediCare</span>
+        </div>
+
+        <div class="patient-sidebar-profile">
+            <div class="profile-avatar">PT</div>
+            <div>
+                <h4>Alex Morgan</h4>
+                <p>Patient</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="{{ url_for('patient_dashboard') }}" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('patient_doctors') }}" class="menu-item">
+                <i class="fas fa-user-doctor"></i>
+                <span>Find Doctors</span>
+            </a>
+
+            <a href="{{ url_for('patient_appointments') }}" class="menu-item active">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="{{ url_for('patient_prescriptions') }}" class="menu-item">
+                <i class="fas fa-prescription"></i>
+                <span>Prescriptions</span>
+            </a>
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="content-container">
+
+            <!-- NAVBAR -->
+            <header class="top-navbar">
+
+                <div class="navbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>Appointments</h2>
+                        <p>Patient Portal</p>
+                    </div>
+
+                </div>
+
+                <div class="navbar-right">
+
+                    <button class="notification-btn">
+                        <i class="far fa-bell"></i>
+                    </button>
+
+                    <div class="navbar-profile">
+                        <div class="profile-avatar small">PT</div>
+
+                        <div>
+                            <h4>Alex Morgan</h4>
+                            <p>Patient</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE HEADING -->
+            <section class="appointment-page-heading">
+
+                <div>
+                    <h1>My Appointments</h1>
+                    <p>Book and manage your healthcare appointments.</p>
+                </div>
+
+            </section>
+
+            <!-- APPOINTMENT STATS -->
+            <section class="appointment-stats-grid">
+
+                <div class="appointment-stat-card">
+                    <div class="appointment-stat-icon blue">
+                        <i class="fas fa-calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Appointments</p>
+                        <h3 id="totalAppointments">3</h3>
+                    </div>
+                </div>
+
+                <div class="appointment-stat-card">
+                    <div class="appointment-stat-icon green">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Confirmed</p>
+                        <h3 id="confirmedAppointments">2</h3>
+                    </div>
+                </div>
+
+                <div class="appointment-stat-card">
+                    <div class="appointment-stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending</p>
+                        <h3 id="pendingAppointments">1</h3>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- BOOK APPOINTMENT -->
+            <section class="appointment-booking-card">
+
+                <div class="appointment-card-heading">
+
+                    <div class="appointment-heading-icon">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+
+                    <div>
+                        <h3>Book New Appointment</h3>
+                        <p>Fill in the details to schedule your consultation.</p>
+                    </div>
+
+                </div>
+
+                <form id="appointmentForm">
+
+                    <div class="appointment-form-grid">
+
+                        <!-- DOCTOR -->
+                        <div class="appointment-form-group">
+                            <label for="doctorName">Select Doctor</label>
+
+                            <select id="doctorName" required>
+                                <option value="">Choose a doctor</option>
+                                <option value="Dr. John Smith|Cardiologist|500">
+                                    Dr. John Smith - Cardiologist
+                                </option>
+                                <option value="Dr. Emily Martin|Dermatologist|400">
+                                    Dr. Emily Martin - Dermatologist
+                                </option>
+                                <option value="Dr. Robert Wilson|Neurologist|600">
+                                    Dr. Robert Wilson - Neurologist
+                                </option>
+                                <option value="Dr. Sarah Johnson|Orthopedic|550">
+                                    Dr. Sarah Johnson - Orthopedic
+                                </option>
+                                <option value="Dr. David Brown|Pediatrician|350">
+                                    Dr. David Brown - Pediatrician
+                                </option>
+                                <option value="Dr. Maya Thomas|General Physician|300">
+                                    Dr. Maya Thomas - General Physician
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="appointment-form-group">
+                            <label for="appointmentDate">Appointment Date</label>
+
+                            <input type="date"
+                                   id="appointmentDate"
+                                   required>
+                        </div>
+
+                        <!-- TIME -->
+                        <div class="appointment-form-group">
+                            <label for="appointmentTime">Appointment Time</label>
+
+                            <select id="appointmentTime" required>
+                                <option value="">Choose time</option>
+                                <option>09:00 AM</option>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>12:00 PM</option>
+                                <option>01:00 PM</option>
+                                <option>02:00 PM</option>
+                                <option>03:00 PM</option>
+                                <option>04:00 PM</option>
+                                <option>05:00 PM</option>
+                            </select>
+                        </div>
+
+                        <!-- TYPE -->
+                        <div class="appointment-form-group">
+                            <label for="appointmentType">Appointment Type</label>
+
+                            <select id="appointmentType" required>
+                                <option value="">Select type</option>
+                                <option value="In-person">In-person</option>
+                                <option value="Online">Online Consultation</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- NOTES -->
+                    <div class="appointment-form-group appointment-notes">
+                        <label for="appointmentNotes">
+                            Additional Notes (Optional)
+                        </label>
+
+                        <textarea id="appointmentNotes"
+                                  rows="3"
+                                  placeholder="Describe your symptoms or any additional information..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-appointment-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        Book Appointment
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- APPOINTMENT TABLE -->
+            <section class="patient-appointments-card">
+
+                <div class="appointments-table-heading">
+
+                    <div>
+                        <h3>Appointment History</h3>
+                        <p>View and manage your appointments.</p>
+                    </div>
+
+                    <span id="appointmentTableCount">3 Appointments</span>
+
+                </div>
+
+                <div class="appointments-table-wrapper">
+
+                    <table class="patient-appointments-table">
+
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="appointmentTableBody">
+
+                            <!-- SAMPLE APPOINTMENT 1 -->
+                            <tr data-status="Confirmed">
+                                <td>
+                                    <div class="appointment-doctor-cell">
+                                        <div class="appointment-doctor-avatar blue">JS</div>
+
+                                        <div>
+                                            <h4>Dr. John Smith</h4>
+                                            <p>Cardiologist</p>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>05 Dec 2026</td>
+                                <td>10:00 AM</td>
+                                <td>In-person</td>
+
+                                <td>
+                                    <span class="appointment-status confirmed">
+                                        Confirmed
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="cancel-appointment-btn">
+                                        Cancel
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- SAMPLE APPOINTMENT 2 -->
+                            <tr data-status="Pending">
+                                <td>
+                                    <div class="appointment-doctor-cell">
+                                        <div class="appointment-doctor-avatar pink">EM</div>
+
+                                        <div>
+                                            <h4>Dr. Emily Martin</h4>
+                                            <p>Dermatologist</p>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>08 Dec 2026</td>
+                                <td>02:30 PM</td>
+                                <td>Online</td>
+
+                                <td>
+                                    <span class="appointment-status pending">
+                                        Pending
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="cancel-appointment-btn">
+                                        Cancel
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- SAMPLE APPOINTMENT 3 -->
+                            <tr data-status="Confirmed">
+                                <td>
+                                    <div class="appointment-doctor-cell">
+                                        <div class="appointment-doctor-avatar purple">RW</div>
+
+                                        <div>
+                                            <h4>Dr. Robert Wilson</h4>
+                                            <p>Neurologist</p>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>12 Dec 2026</td>
+                                <td>11:00 AM</td>
+                                <td>In-person</td>
+
+                                <td>
+                                    <span class="appointment-status confirmed">
+                                        Confirmed
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <button class="cancel-appointment-btn">
+                                        Cancel
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- EMPTY TABLE -->
+                <div id="emptyAppointments" class="empty-appointments" style="display:none;">
+                    <i class="fas fa-calendar-xmark"></i>
+                    <h3>No appointments found</h3>
+                    <p>Your booked appointments will appear here.</p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 MediCare Patient Portal. All rights reserved.</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/patient/script.js') }}"></script>
+
+</body>
+</html>
