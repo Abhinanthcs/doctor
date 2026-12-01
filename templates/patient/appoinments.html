@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | MediCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/patient/appoinment.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> MediCare</h2>
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">P</div>
+            <h3>Patient Name</h3>
+            <p>Patient</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('patient_dashboard') }}" class="menu-item">
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('patient_doctors') }}" class="menu-item">
+                <i class="fas fa-user-md"></i><span>Find Doctors</span>
+            </a>
+
+            <a href="{{ url_for('patient_appointments') }}" class="menu-item active">
+                <i class="fas fa-calendar-check"></i><span>Appointments</span>
+            </a>
+
+            <a href="{{ url_for('patient_prescriptions') }}" class="menu-item">
+                <i class="fas fa-prescription"></i><span>Prescriptions</span>
+            </a>
+
+            <a href="{{ url_for('patient_history') }}" class="menu-item">
+                <i class="fas fa-file-medical"></i><span>Medical History</span>
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="menu-item logout">
+                <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+            </a>
+        </nav>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- NAVBAR -->
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Appointments</h3>
+                    <p>Manage your appointments</p>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <div class="notification-icon">
+                    <i class="far fa-bell"></i>
+                </div>
+
+                <div class="navbar-user">
+                    <div class="small-avatar">P</div>
+                    <span>Patient</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>My Appointments</h1>
+                    <p>View, manage and schedule your doctor appointments.</p>
+                </div>
+
+                <button class="book-btn" id="openBooking">
+                    <i class="fas fa-plus"></i> Book Appointment
+                </button>
+            </div>
+
+            <!-- STATS -->
+            <div class="appointment-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div>
+                        <h3 id="upcomingCount">0</h3>
+                        <p>Upcoming</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div>
+                        <h3 id="cancelledCount">0</h3>
+                        <p>Cancelled</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- APPOINTMENTS -->
+            <div class="appointment-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Appointment List</h2>
+                        <p>Manage your scheduled visits</p>
+                    </div>
+                </div>
+
+                <div class="appointment-toolbar">
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="appointmentSearch"
+                               placeholder="Search doctor or department">
+                    </div>
+
+                    <select id="appointmentFilter">
+                        <option value="all">All Appointments</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="appointment-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="appointmentTableBody">
+
+                            <tr data-status="upcoming">
+                                <td>
+                                    <div class="doctor-info">
+                                        <div class="doctor-avatar blue-bg">SJ</div>
+                                        <div>
+                                            <h4>Dr. Sarah Johnson</h4>
+                                            <p>Cardiologist</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Cardiology</td>
+                                <td>05 Dec 2026</td>
+                                <td>10:30 AM</td>
+                                <td><span class="status upcoming">Upcoming</span></td>
+                                <td>
+                                    <button class="action-btn cancel-btn"
+                                            data-doctor="Dr. Sarah Johnson">
+                                        Cancel
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="pending">
+                                <td>
+                                    <div class="doctor-info">
+                                        <div class="doctor-avatar green-bg">MW</div>
+                                        <div>
+                                            <h4>Dr. Michael Wilson</h4>
+                                            <p>General Physician</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>General Medicine</td>
+                                <td>08 Dec 2026</td>
+                                <td>02:00 PM</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="action-btn cancel-btn"
+                                            data-doctor="Dr. Michael Wilson">
+                                        Cancel
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="completed">
+                                <td>
+                                    <div class="doctor-info">
+                                        <div class="doctor-avatar purple-bg">ED</div>
+                                        <div>
+                                            <h4>Dr. Emily Davis</h4>
+                                            <p>Dermatologist</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dermatology</td>
+                                <td>20 Nov 2026</td>
+                                <td>11:00 AM</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"
+                                        data-details="Dr. Emily Davis|Dermatology|20 Nov 2026|11:00 AM|Completed">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="cancelled">
+                                <td>
+                                    <div class="doctor-info">
+                                        <div class="doctor-avatar orange-bg">JW</div>
+                                        <div>
+                                            <h4>Dr. James Wilson</h4>
+                                            <p>Orthopedic</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Orthopedics</td>
+                                <td>15 Nov 2026</td>
+                                <td>04:00 PM</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"
+                                        data-details="Dr. James Wilson|Orthopedics|15 Nov 2026|04:00 PM|Cancelled">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <p class="empty-message" id="emptyMessage" hidden>
+                        No appointments found.
+                    </p>
+
+                </div>
+            </div>
+
+            <footer class="dashboard-footer">
+                © 2026 MediCare. All rights reserved.
+            </footer>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="bookingModal">
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeBooking">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Book an Appointment</h2>
+        <p class="modal-subtitle">Enter appointment details</p>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+                <label for="doctorName">Doctor Name</label>
+                <input type="text" id="doctorName"
+                       placeholder="Enter doctor name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" required>
+                    <option value="">Select department</option>
+                    <option>Cardiology</option>
+                    <option>General Medicine</option>
+                    <option>Dermatology</option>
+                    <option>Orthopedics</option>
+                    <option>Neurology</option>
+                    <option>Pediatrics</option>
+                    <option>Gynecology</option>
+                    <option>ENT</option>
+                </select>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="appointmentDate">Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentTime">Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentReason">Reason</label>
+                <textarea id="appointmentReason" rows="3"
+                          placeholder="Describe your reason for visit"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="bookingCancel">
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeDetails">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Appointment Details</h2>
+        <p class="modal-subtitle">Appointment information</p>
+
+        <div id="appointmentDetails"></div>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/patient/appoinment.js') }}"></script>
+
+</body>
+</html>

@@ -95,14 +95,21 @@ def patient_doctors():
     return render_template("patient/doctors.html")
 
 
-@app.route("/patient/appointments")
+@app.route("/patient/appoinments")
 def patient_appointments():
-    return render_template("patient/appointments.html")
+    return render_template("patient/appoinments.html")
 
 
 @app.route("/patient/prescriptions")
 def patient_prescriptions():
     return render_template("patient/prescriptions.html")
+
+
+@app.route("/patient/history")
+def patient_history():
+    return render_template("patient/history.html")
+
+
 
 
 if __name__ == "__main__":

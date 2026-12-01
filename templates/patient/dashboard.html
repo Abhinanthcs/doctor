@@ -1,354 +1,601 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Dashboard | HealthCare+</title>
 
-    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Patient Dashboard | MediCare</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Patient Dashboard CSS -->
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          href="{{ url_for('static', filename='css/patient/dashboard.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
-<div class="dashboard">
+<div class="dashboard-wrapper">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="brand">
-            <i class="fa-solid fa-heart-pulse"></i>
-            <h2>HealthCare+</h2>
-            <p>Care Today, Health Forever</p>
+    <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span class="logo-text">MediCare</span>
+            </div>
+
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
-        <nav class="nav-menu">
-            <a class="active" href="dashboard.html">
-                <i class="fa-solid fa-house"></i> Dashboard
+        <!-- PATIENT PROFILE -->
+        <div class="patient-sidebar-profile">
+            <div class="patient-avatar-sidebar">PT</div>
+
+            <div class="patient-info sidebar-text">
+                <h3>Alex Morgan</h3>
+                <p>Patient</p>
+            </div>
+        </div>
+
+        <!-- SIDEBAR MENU -->
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading sidebar-text">MAIN MENU</p>
+
+            <a href="{{ url_for('patient_dashboard') }}"
+               class="menu-item active">
+                <i class="fa-solid fa-chart-line"></i>
+                <span class="sidebar-text">Dashboard</span>
             </a>
 
-            <a href="doctor.html">
-                <i class="fa-solid fa-stethoscope"></i> Find Doctors
+            <a href="{{ url_for('patient_doctors') }}"
+               class="menu-item">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span class="sidebar-text">Find Doctors</span>
             </a>
 
-            <a href="appointment.html">
-                <i class="fa-solid fa-calendar-days"></i> My Appointments
+            <a href="{{ url_for('patient_appointments') }}"
+               class="menu-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span class="sidebar-text">Appointments</span>
             </a>
 
-            <a href="prescription.html">
-                <i class="fa-solid fa-pills"></i> My Prescriptions
+            <a href="{{ url_for('patient_prescriptions') }}"
+               class="menu-item">
+                <i class="fa-solid fa-prescription"></i>
+                <span class="sidebar-text">Prescriptions</span>
             </a>
 
-            <a href="#">
-                <i class="fa-solid fa-file-lines"></i> Medical History
+            <a href="{{ url_for('patient_history') }}"
+               class="menu-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span class="sidebar-text">Medical History</span>
             </a>
 
-            <a href="#">
-                <i class="fa-solid fa-user"></i> My Profile
+            <p class="menu-heading sidebar-text">ACCOUNT</p>
+
+            <a href="#profile" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span class="sidebar-text">My Profile</span>
             </a>
 
-            <a href="#">
-                <i class="fa-solid fa-gear"></i> Settings
+            <a href="#settings" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span class="sidebar-text">Settings</span>
             </a>
 
-            <a href="#" class="logout">
-                <i class="fa-solid fa-right-from-bracket"></i> Logout
-            </a>
         </nav>
 
-        <div class="sidebar-doctor">
-            <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png"
-                 alt="Doctor illustration">
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="menu-item logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="sidebar-text">Logout</span>
+            </a>
         </div>
+
     </aside>
 
+    <!-- MOBILE OVERLAY -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main id="mainContent" class="main-content">
 
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Search doctors...">
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar">
+
+            <div class="navbar-left">
+
+                <button id="menuToggle" class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="page-subtitle">Patient Portal</p>
+                </div>
+
             </div>
 
-            <div class="topbar-right">
-                <div class="notification">
+            <div class="navbar-right">
+
+                <button class="notification-btn"
+                        aria-label="Notifications">
                     <i class="fa-regular fa-bell"></i>
-                    <span>2</span>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="navbar-profile">
+
+                    <div class="small-avatar">PT</div>
+
+                    <div class="navbar-profile-info">
+                        <h4>Alex Morgan</h4>
+                        <p>Patient</p>
+                    </div>
+
                 </div>
 
-                <div class="user-profile">
-                    <img src="https://i.pravatar.cc/100?img=12"
-                         alt="User profile">
-                    <span>John Doe</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </div>
             </div>
+
         </header>
 
-        <!-- WELCOME BANNER -->
-        <section class="welcome-banner">
-            <div class="welcome-text">
-                <h1>Good morning, John! <span>👋</span></h1>
+        <!-- PAGE CONTENT -->
+        <div class="content-container">
 
-                <p>
-                    Manage your healthcare and appointments
-                    <br>in one place.
-                </p>
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
 
-                <a href="appointment.html" class="banner-btn">
-                    Book an Appointment
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
-
-        <!-- STATISTICS -->
-        <section class="stats-grid">
-
-            <div class="stat-card">
-                <div class="stat-icon blue">
-                    <i class="fa-solid fa-calendar-days"></i>
-                </div>
                 <div>
-                    <p>Total Appointments</p>
-                    <h2>12</h2>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon green">
-                    <i class="fa-solid fa-calendar-check"></i>
-                </div>
-                <div>
-                    <p>Upcoming Appointments</p>
-                    <h2>2</h2>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon purple">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <div>
-                    <p>Completed Visits</p>
-                    <h2>8</h2>
-                </div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon pink">
-                    <i class="fa-solid fa-pills"></i>
-                </div>
-                <div>
-                    <p>Prescriptions</p>
-                    <h2>5</h2>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- MIDDLE SECTION -->
-        <section class="middle-grid">
-
-            <!-- UPCOMING APPOINTMENT -->
-            <div class="panel">
-                <div class="panel-header">
-                    <h3>
-                        <i class="fa-solid fa-calendar-days"></i>
-                        Upcoming Appointment
-                    </h3>
-
-                    <a href="appointment.html">View All →</a>
+                    <h1>Welcome back, Alex! 👋</h1>
+                    <p>Here's an overview of your health and appointments.</p>
                 </div>
 
-                <div class="appointment-content">
-
-                    <div class="doctor-info">
-                        <img src="https://i.pravatar.cc/120?img=47"
-                             alt="Doctor">
-
-                        <div>
-                            <h3>Dr. Priya Sharma</h3>
-                            <p>General Physician</p>
-                            <span class="rating">★ 4.8 (120 reviews)</span>
-                        </div>
-                    </div>
-
-                    <div class="appointment-details">
-                        <p>
-                            <i class="fa-regular fa-calendar"></i>
-                            28 Nov 2026
-                        </p>
-
-                        <p>
-                            <i class="fa-regular fa-clock"></i>
-                            10:00 AM
-                        </p>
-
-                        <span class="status upcoming">Upcoming</span>
-                    </div>
-
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">Today</span>
                 </div>
 
-                <button class="details-btn" onclick="viewAppointment()">
-                    <i class="fa-solid fa-video"></i>
-                    View Details
-                </button>
-            </div>
+            </section>
 
-            <!-- RECENT PRESCRIPTION -->
-            <div class="panel">
-                <div class="panel-header">
-                    <h3>
-                        <i class="fa-solid fa-pills"></i>
-                        Recent Prescriptions
-                    </h3>
+            <!-- STATISTICS -->
+            <section class="stats-grid">
 
-                    <a href="prescription.html">View All →</a>
-                </div>
+                <div class="stat-card">
 
-                <div class="prescription-card">
-                    <div class="prescription-image">
-                        <i class="fa-solid fa-file-medical"></i>
-                    </div>
-
-                    <div class="prescription-info">
-                        <h3>Dr. Rahul Sharma</h3>
-                        <p>
-                            <i class="fa-regular fa-calendar"></i>
-                            28 Nov 2026
-                        </p>
-                    </div>
-
-                    <span class="status completed">Completed</span>
-                </div>
-
-                <div class="prescription-description">
-                    <p><strong>Diagnosis:</strong> Common Cold</p>
-                    <p><strong>Medicines:</strong> Paracetamol, Cetirizine</p>
-                </div>
-
-                <button class="download-btn"
-                        onclick="downloadPrescription()">
-                    <i class="fa-solid fa-download"></i>
-                    Download
-                </button>
-            </div>
-
-        </section>
-
-        <!-- BOTTOM SECTION -->
-        <section class="bottom-grid">
-
-            <!-- QUICK ACTIONS -->
-            <div class="panel">
-                <div class="panel-header">
-                    <h3>
-                        <i class="fa-solid fa-bolt"></i>
-                        Quick Actions
-                    </h3>
-                </div>
-
-                <div class="quick-actions">
-
-                    <a href="doctor.html" class="action-card teal">
-                        <i class="fa-solid fa-user-doctor"></i>
-                        <div>
-                            <h4>Find Doctors</h4>
-                            <p>Search & book</p>
-                        </div>
-                    </a>
-
-                    <a href="appointment.html" class="action-card blue-bg">
-                        <i class="fa-solid fa-calendar-days"></i>
-                        <div>
-                            <h4>Book Appointment</h4>
-                            <p>Select time slot</p>
-                        </div>
-                    </a>
-
-                    <a href="prescription.html" class="action-card purple-bg">
-                        <i class="fa-solid fa-file-lines"></i>
-                        <div>
-                            <h4>View Prescriptions</h4>
-                            <p>Access your records</p>
-                        </div>
-                    </a>
-
-                    <a href="#" class="action-card orange-bg">
-                        <i class="fa-solid fa-folder-plus"></i>
-                        <div>
-                            <h4>View Medical History</h4>
-                            <p>Check your history</p>
-                        </div>
-                    </a>
-
-                </div>
-            </div>
-
-            <!-- RECENT ACTIVITY -->
-            <div class="panel">
-                <div class="panel-header">
-                    <h3>
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                        Recent Activity
-                    </h3>
-
-                    <a href="#">View All →</a>
-                </div>
-
-                <div class="activity-list">
-
-                    <div class="activity-item">
-                        <div class="activity-icon green">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
                             <i class="fa-solid fa-calendar-check"></i>
                         </div>
 
-                        <div class="activity-text">
-                            <h4>Appointment Booked with Dr. Priya Sharma</h4>
-                            <p>24 Nov 2026 · 02:30 PM</p>
-                        </div>
-
-                        <span class="status upcoming">Upcoming</span>
+                        <span class="stat-label">
+                            Upcoming Appointments
+                        </span>
                     </div>
 
-                    <div class="activity-item">
-                        <div class="activity-icon blue">
-                            <i class="fa-solid fa-pills"></i>
+                    <h2>3</h2>
+
+                    <p class="stat-description">
+                        Scheduled visits
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-doctor"></i>
                         </div>
 
-                        <div class="activity-text">
-                            <h4>Prescription Received from Dr. Rahul Sharma</h4>
-                            <p>20 Nov 2026</p>
-                        </div>
-
-                        <button class="view-btn" onclick="viewPrescription()">
-                            View
-                        </button>
+                        <span class="stat-label">
+                            Doctors Visited
+                        </span>
                     </div>
 
-                    <div class="activity-item">
-                        <div class="activity-icon green">
-                            <i class="fa-solid fa-circle-check"></i>
+                    <h2>8</h2>
+
+                    <p class="stat-description">
+                        Total consultations
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-prescription"></i>
                         </div>
 
-                        <div class="activity-text">
-                            <h4>Appointment Completed with Dr. Mehta</h4>
-                            <p>18 Nov 2026</p>
+                        <span class="stat-label">
+                            Prescriptions
+                        </span>
+                    </div>
+
+                    <h2>5</h2>
+
+                    <p class="stat-description">
+                        Available prescriptions
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-heart"></i>
                         </div>
 
-                        <span class="status completed">Completed</span>
+                        <span class="stat-label">
+                            Health Records
+                        </span>
+                    </div>
+
+                    <h2>12</h2>
+
+                    <p class="stat-description">
+                        Records maintained
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- APPOINTMENTS + PROFILE -->
+            <section class="dashboard-grid">
+
+                <!-- UPCOMING APPOINTMENTS -->
+                <div class="dashboard-card appointments-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Upcoming Appointments</h3>
+                            <p>Your next scheduled consultations</p>
+                        </div>
+
+                        <a href="{{ url_for('patient_appointments') }}"
+                           class="view-all">
+                            View All
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="appointment-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>
+                                        <div class="doctor-cell">
+
+                                            <div class="doctor-avatar avatar-one">
+                                                JS
+                                            </div>
+
+                                            <div>
+                                                <strong>Dr. John Smith</strong>
+                                                <small>Cardiologist</small>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>02 Dec 2026</td>
+                                    <td>10:00 AM</td>
+
+                                    <td>
+                                        <span class="status confirmed">
+                                            Confirmed
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="doctor-cell">
+
+                                            <div class="doctor-avatar avatar-two">
+                                                ED
+                                            </div>
+
+                                            <div>
+                                                <strong>Dr. Emily Davis</strong>
+                                                <small>Dermatologist</small>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>04 Dec 2026</td>
+                                    <td>11:30 AM</td>
+
+                                    <td>
+                                        <span class="status pending">
+                                            Pending
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="doctor-cell">
+
+                                            <div class="doctor-avatar avatar-three">
+                                                MR
+                                            </div>
+
+                                            <div>
+                                                <strong>Dr. Michael Roy</strong>
+                                                <small>Neurologist</small>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>06 Dec 2026</td>
+                                    <td>02:00 PM</td>
+
+                                    <td>
+                                        <span class="status confirmed">
+                                            Confirmed
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
                     </div>
 
                 </div>
-            </div>
 
-        </section>
+                <!-- PATIENT PROFILE -->
+                <div class="dashboard-card profile-card"
+                     id="profile">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>My Profile</h3>
+                            <p>Your personal information</p>
+                        </div>
+
+                        <i class="fa-solid fa-user profile-heading-icon"></i>
+
+                    </div>
+
+                    <div class="profile-details">
+
+                        <div class="profile-avatar">PT</div>
+
+                        <h3>Alex Morgan</h3>
+                        <p class="patient-type">Patient</p>
+
+                        <span class="patient-status">
+                            <span></span> Active
+                        </span>
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <div class="info-row">
+                            <span>
+                                <i class="fa-solid fa-id-card"></i>
+                                Patient ID
+                            </span>
+                            <strong>PT001</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>
+                                <i class="fa-solid fa-envelope"></i>
+                                Email
+                            </span>
+                            <strong>alex@example.com</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>
+                                <i class="fa-solid fa-phone"></i>
+                                Phone
+                            </span>
+                            <strong>+91 9876543210</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>
+                                <i class="fa-solid fa-calendar"></i>
+                                Age
+                            </span>
+                            <strong>28 Years</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="edit-profile-btn"
+                            onclick="alert('Connect this button to your profile page.')">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- BOTTOM SECTION -->
+            <section class="bottom-grid">
+
+                <!-- RECENT APPOINTMENTS -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Recent Appointments</h3>
+                            <p>Your previous doctor visits</p>
+                        </div>
+
+                        <a href="{{ url_for('patient_history') }}"
+                           class="view-all">
+                            View History
+                        </a>
+
+                    </div>
+
+                    <div class="recent-appointment-list">
+
+                        <div class="recent-appointment">
+
+                            <div class="doctor-avatar avatar-one">
+                                JS
+                            </div>
+
+                            <div class="recent-appointment-info">
+                                <strong>Dr. John Smith</strong>
+                                <small>Cardiology</small>
+                            </div>
+
+                            <span class="appointment-date">
+                                28 Nov 2026
+                            </span>
+
+                        </div>
+
+                        <div class="recent-appointment">
+
+                            <div class="doctor-avatar avatar-two">
+                                ED
+                            </div>
+
+                            <div class="recent-appointment-info">
+                                <strong>Dr. Emily Davis</strong>
+                                <small>Dermatology</small>
+                            </div>
+
+                            <span class="appointment-date">
+                                25 Nov 2026
+                            </span>
+
+                        </div>
+
+                        <div class="recent-appointment">
+
+                            <div class="doctor-avatar avatar-three">
+                                MR
+                            </div>
+
+                            <div class="recent-appointment-info">
+                                <strong>Dr. Michael Roy</strong>
+                                <small>Neurology</small>
+                            </div>
+
+                            <span class="appointment-date">
+                                20 Nov 2026
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- HEALTH OVERVIEW -->
+                <div class="dashboard-card health-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Health Overview</h3>
+                            <p>Your health information</p>
+                        </div>
+
+                        <i class="fa-solid fa-heart-pulse profile-heading-icon"></i>
+
+                    </div>
+
+                    <div class="health-item">
+                        <span>
+                            <i class="fa-solid fa-droplet"></i>
+                            Blood Group
+                        </span>
+                        <strong>O+</strong>
+                    </div>
+
+                    <div class="health-item">
+                        <span>
+                            <i class="fa-solid fa-weight-scale"></i>
+                            Weight
+                        </span>
+                        <strong>68 kg</strong>
+                    </div>
+
+                    <div class="health-item">
+                        <span>
+                            <i class="fa-solid fa-ruler-vertical"></i>
+                            Height
+                        </span>
+                        <strong>175 cm</strong>
+                    </div>
+
+                    <div class="health-item">
+                        <span>
+                            <i class="fa-solid fa-heart"></i>
+                            Allergies
+                        </span>
+                        <strong>None listed</strong>
+                    </div>
+
+                    <a href="{{ url_for('patient_history') }}"
+                       class="health-action">
+                        View Medical History
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 MediCare Patient Portal. All rights reserved.</p>
+            </footer>
+
+        </div>
 
     </main>
+
 </div>
 
-<script src="../static/js/script.js"></script>
+<!-- PATIENT DASHBOARD JS -->
+<script src="{{ url_for('static', filename='js/patient/dashboard.js') }}"></script>
+
 </body>
 </html>

@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical History | MediCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/patient/history.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> MediCare</h2>
+            <button id="closeSidebar" class="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">P</div>
+            <h3>Patient Name</h3>
+            <p>Patient</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('patient_dashboard') }}" class="menu-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('patient_doctors') }}" class="menu-item">
+                <i class="fas fa-user-md"></i>
+                <span>Find Doctors</span>
+            </a>
+
+            <a href="{{ url_for('patient_appointments') }}" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="{{ url_for('patient_prescriptions') }}" class="menu-item">
+                <i class="fas fa-prescription"></i>
+                <span>Prescriptions</span>
+            </a>
+
+            <a href="{{ url_for('patient_history') }}" class="menu-item active">
+                <i class="fas fa-file-medical"></i>
+                <span>Medical History</span>
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="menu-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar">
+
+            <div class="navbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Medical History</h3>
+                    <p>View and manage your health records</p>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <div class="notification-icon">
+                    <i class="far fa-bell"></i>
+                </div>
+
+                <div class="navbar-user">
+                    <div class="small-avatar">P</div>
+                    <span>Patient</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+                <div>
+                    <h1>My Medical History</h1>
+                    <p>Keep track of your previous medical records and health information.</p>
+                </div>
+
+                <button class="download-btn" id="downloadHistory">
+                    <i class="fas fa-download"></i>
+                    Download Records
+                </button>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="history-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div>
+                        <h3>12</h3>
+                        <p>Total Records</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div>
+                        <h3>5</h3>
+                        <p>Doctors Visited</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div>
+                        <h3>8</h3>
+                        <p>Medications</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3>6</h3>
+                        <p>Previous Visits</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- HEALTH INFORMATION -->
+            <div class="health-section">
+
+                <div class="section-heading">
+                    <h2>Personal Health Information</h2>
+                    <p>Your basic health details</p>
+                </div>
+
+                <div class="health-grid">
+
+                    <div class="health-card">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <p>Blood Group</p>
+                            <h3>O+</h3>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <i class="fas fa-weight"></i>
+                        <div>
+                            <p>Weight</p>
+                            <h3>65 kg</h3>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <i class="fas fa-ruler-vertical"></i>
+                        <div>
+                            <p>Height</p>
+                            <h3>170 cm</h3>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <i class="fas fa-allergies"></i>
+                        <div>
+                            <p>Allergies</p>
+                            <h3>None listed</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MEDICAL RECORDS -->
+            <div class="records-section">
+
+                <div class="records-header">
+                    <div>
+                        <h2>Medical Records</h2>
+                        <p>View your previous medical visits and diagnoses</p>
+                    </div>
+
+                    <div class="record-filters">
+                        <input type="text"
+                               id="historySearch"
+                               placeholder="Search records...">
+
+                        <select id="historyFilter">
+                            <option value="all">All Records</option>
+                            <option value="completed">Completed</option>
+                            <option value="follow-up">Follow-up</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Doctor</th>
+                                <th>Department</th>
+                                <th>Diagnosis</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody">
+
+                            <tr data-status="completed">
+                                <td>20 Nov 2026</td>
+                                <td>Dr. Sarah Johnson</td>
+                                <td>Cardiology</td>
+                                <td>Routine Checkup</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="view-btn" data-record="20 Nov 2026 | Dr. Sarah Johnson | Cardiology | Routine Checkup">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="follow-up">
+                                <td>12 Oct 2026</td>
+                                <td>Dr. Michael Smith</td>
+                                <td>General Medicine</td>
+                                <td>Seasonal Fever</td>
+                                <td><span class="status follow-up">Follow-up</span></td>
+                                <td>
+                                    <button class="view-btn" data-record="12 Oct 2026 | Dr. Michael Smith | General Medicine | Seasonal Fever">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="completed">
+                                <td>05 Sep 2026</td>
+                                <td>Dr. Emily Davis</td>
+                                <td>Dermatology</td>
+                                <td>Skin Consultation</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="view-btn" data-record="05 Sep 2026 | Dr. Emily Davis | Dermatology | Skin Consultation">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="completed">
+                                <td>18 Aug 2026</td>
+                                <td>Dr. James Wilson</td>
+                                <td>Orthopedics</td>
+                                <td>Joint Pain</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="view-btn" data-record="18 Aug 2026 | Dr. James Wilson | Orthopedics | Joint Pain">
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <p class="empty-message" id="emptyMessage" hidden>
+                        No medical records found.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 MediCare. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- RECORD DETAILS MODAL -->
+<div class="modal" id="recordModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeModal">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Medical Record Details</h2>
+
+        <div id="recordDetails"></div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/patient/history.js') }}"></script>
+
+</body>
+</html>

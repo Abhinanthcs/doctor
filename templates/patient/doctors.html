@@ -1,168 +1,489 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find Doctors | HealthCare+</title>
-
-    <link rel="stylesheet" href="../static/css/style.css">
-    <link rel="stylesheet" href="../static/css/doctor.css">
+    <title>Find Doctors | MediCare</title>
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          href="{{ url_for('static', filename='css/patient/doctor.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-<div class="dashboard">
+<div class="dashboard-container">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="brand">
-            <i class="fa-solid fa-heart-pulse"></i>
-            <h2>HealthCare+</h2>
-            <p>Care Today, Health Forever</p>
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2><i class="fas fa-heartbeat"></i> MediCare</h2>
+            <button class="close-sidebar" id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
         </div>
 
-        <nav class="nav-menu">
-            <a href="dashboard.html">
-                <i class="fa-solid fa-house"></i> Dashboard
+        <div class="sidebar-profile">
+            <div class="profile-avatar">P</div>
+            <h3>Patient Name</h3>
+            <p>Patient</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="{{ url_for('patient_dashboard') }}" class="menu-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
             </a>
 
-            <a href="doctor.html" class="active">
-                <i class="fa-solid fa-stethoscope"></i> Find Doctors
+            <a href="{{ url_for('patient_doctors') }}" class="menu-item active">
+                <i class="fas fa-user-doctor"></i>
+                <span>Find Doctors</span>
             </a>
 
-            <a href="appointment.html">
-                <i class="fa-solid fa-calendar-days"></i> My Appointments
+            <a href="{{ url_for('patient_appointments') }}" class="menu-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
             </a>
 
-            <a href="prescription.html">
-                <i class="fa-solid fa-pills"></i> My Prescriptions
+            <a href="{{ url_for('patient_prescriptions') }}" class="menu-item">
+                <i class="fas fa-prescription"></i>
+                <span>Prescriptions</span>
             </a>
 
-            <a href="history.html">
-                <i class="fa-solid fa-file-lines"></i> Medical History
+            <a href="{{ url_for('patient_history') }}" class="menu-item">
+                <i class="fas fa-history"></i>
+                <span>Medical History</span>
             </a>
 
-            <a href="profile.html">
-                <i class="fa-solid fa-user"></i> My Profile
+            <p class="menu-label account-label">ACCOUNT</p>
+
+            <a href="#" class="menu-item">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
             </a>
 
-            <a href="settings.html">
-                <i class="fa-solid fa-gear"></i> Settings
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
             </a>
 
-            <a href="#">
-                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            <a href="{{ url_for('logout') }}" class="menu-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
             </a>
+
         </nav>
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN -->
     <main class="main-content">
 
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Search doctors...">
+        <!-- NAVBAR -->
+        <header class="top-navbar">
+
+            <div class="navbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Find Doctors</h3>
+                    <p>Search and book your doctor</p>
+                </div>
             </div>
 
-            <div class="topbar-right">
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                    <span>2</span>
+            <div class="navbar-right">
+
+                <div class="notification-icon">
+                    <i class="far fa-bell"></i>
                 </div>
 
-                <div class="user-profile">
-                    <img src="https://i.pravatar.cc/100?img=12">
-                    <span>John Doe</span>
+                <div class="navbar-user">
+                    <div class="small-avatar">P</div>
+                    <span>Patient</span>
                 </div>
+
             </div>
         </header>
 
-        <!-- PAGE HEADING -->
-        <div class="page-heading">
-            <h1>Find Doctors</h1>
-            <p>Search and find the right doctor for your healthcare needs.</p>
-        </div>
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
 
-        <!-- SEARCH FILTERS -->
-        <section class="doctor-search-panel">
-
-            <div class="doctor-search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Doctor name or specialization">
+            <div class="page-heading">
+                <div>
+                    <h1>Find Your Doctor</h1>
+                    <p>Find the right specialist and book your appointment.</p>
+                </div>
             </div>
 
-            <select>
-                <option>All Specializations</option>
-                <option>General Physician</option>
-                <option>Cardiologist</option>
-                <option>Dermatologist</option>
-                <option>Dentist</option>
-                <option>Pediatrician</option>
-            </select>
+            <!-- SEARCH -->
+            <div class="doctor-search-panel">
 
-            <select>
-                <option>All Locations</option>
-                <option>Kozhikode</option>
-                <option>Kochi</option>
-                <option>Kannur</option>
-            </select>
-
-            <button class="search-doctor-btn">
-                <i class="fa-solid fa-search"></i> Search
-            </button>
-
-        </section>
-
-        <!-- DOCTOR LIST -->
-        <section class="doctor-grid">
-
-            <!-- DOCTOR 1 -->
-            <div class="doctor-card">
-                <img src="https://i.pravatar.cc/200?img=47" alt="Doctor">
-
-                <h3>Dr. Priya Sharma</h3>
-                <p class="specialization">General Physician</p>
-
-                <div class="doctor-rating">
-                    <i class="fa-solid fa-star"></i> 4.8
-                    <span>(120 reviews)</span>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text"
+                           id="doctorSearch"
+                           placeholder="Search doctor name or specialty...">
                 </div>
 
-                <p class="doctor-meta">
-                    <i class="fa-solid fa-location-dot"></i> Kozhikode
-                </p>
+                <select id="departmentFilter">
+                    <option value="all">All Departments</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="General Medicine">General Medicine</option>
+                </select>
 
-                <p class="doctor-meta">
-                    <i class="fa-solid fa-clock"></i> 10 years experience
-                </p>
+            </div>
 
-                <p class="doctor-fee">₹500 / Consultation</p>
+            <!-- SECTION TITLE -->
+            <div class="section-heading">
+                <div>
+                    <h2>Available Doctors</h2>
+                    <p id="doctorCount">Showing doctors</p>
+                </div>
+            </div>
 
-                <button onclick="bookDoctor('Dr. Priya Sharma')">
-                    Book Appointment
+            <!-- DOCTOR CARDS -->
+            <div class="doctor-grid" id="doctorGrid">
+
+                <!-- DOCTOR 1 -->
+                <div class="doctor-card"
+                     data-name="Sarah Johnson"
+                     data-department="Cardiology">
+
+                    <div class="doctor-card-top">
+                        <div class="doctor-avatar avatar-blue">SJ</div>
+                        <span class="availability available">
+                            <i class="fas fa-circle"></i> Available
+                        </span>
+                    </div>
+
+                    <div class="doctor-card-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p class="specialty">Cardiology</p>
+
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                            <span><i class="fas fa-user"></i> 12 years</span>
+                        </div>
+
+                        <p class="doctor-description">
+                            Experienced cardiologist specializing in heart health
+                            and preventive care.
+                        </p>
+
+                        <div class="doctor-bottom">
+                            <div class="doctor-price">
+                                <span>Consultation</span>
+                                <strong>₹500</strong>
+                            </div>
+
+                            <button class="book-doctor-btn"
+                                    data-doctor="Dr. Sarah Johnson"
+                                    data-department="Cardiology">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCTOR 2 -->
+                <div class="doctor-card"
+                     data-name="Michael Chen"
+                     data-department="Dermatology">
+
+                    <div class="doctor-card-top">
+                        <div class="doctor-avatar avatar-purple">MC</div>
+                        <span class="availability available">
+                            <i class="fas fa-circle"></i> Available
+                        </span>
+                    </div>
+
+                    <div class="doctor-card-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <p class="specialty">Dermatology</p>
+
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                            <span><i class="fas fa-user"></i> 8 years</span>
+                        </div>
+
+                        <p class="doctor-description">
+                            Skin specialist focused on skin treatments,
+                            allergies and dermatological care.
+                        </p>
+
+                        <div class="doctor-bottom">
+                            <div class="doctor-price">
+                                <span>Consultation</span>
+                                <strong>₹400</strong>
+                            </div>
+
+                            <button class="book-doctor-btn"
+                                    data-doctor="Dr. Michael Chen"
+                                    data-department="Dermatology">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCTOR 3 -->
+                <div class="doctor-card"
+                     data-name="Emily Williams"
+                     data-department="Neurology">
+
+                    <div class="doctor-card-top">
+                        <div class="doctor-avatar avatar-green">EW</div>
+                        <span class="availability busy">
+                            <i class="fas fa-circle"></i> Busy
+                        </span>
+                    </div>
+
+                    <div class="doctor-card-info">
+                        <h3>Dr. Emily Williams</h3>
+                        <p class="specialty">Neurology</p>
+
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                            <span><i class="fas fa-user"></i> 10 years</span>
+                        </div>
+
+                        <p class="doctor-description">
+                            Neurologist specializing in headaches,
+                            neurological disorders and brain health.
+                        </p>
+
+                        <div class="doctor-bottom">
+                            <div class="doctor-price">
+                                <span>Consultation</span>
+                                <strong>₹600</strong>
+                            </div>
+
+                            <button class="book-doctor-btn"
+                                    data-doctor="Dr. Emily Williams"
+                                    data-department="Neurology">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCTOR 4 -->
+                <div class="doctor-card"
+                     data-name="David Miller"
+                     data-department="Orthopedics">
+
+                    <div class="doctor-card-top">
+                        <div class="doctor-avatar avatar-orange">DM</div>
+                        <span class="availability available">
+                            <i class="fas fa-circle"></i> Available
+                        </span>
+                    </div>
+
+                    <div class="doctor-card-info">
+                        <h3>Dr. David Miller</h3>
+                        <p class="specialty">Orthopedics</p>
+
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                            <span><i class="fas fa-user"></i> 15 years</span>
+                        </div>
+
+                        <p class="doctor-description">
+                            Orthopedic specialist focused on joint,
+                            bone and musculoskeletal health.
+                        </p>
+
+                        <div class="doctor-bottom">
+                            <div class="doctor-price">
+                                <span>Consultation</span>
+                                <strong>₹550</strong>
+                            </div>
+
+                            <button class="book-doctor-btn"
+                                    data-doctor="Dr. David Miller"
+                                    data-department="Orthopedics">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCTOR 5 -->
+                <div class="doctor-card"
+                     data-name="Lisa Anderson"
+                     data-department="Pediatrics">
+
+                    <div class="doctor-card-top">
+                        <div class="doctor-avatar avatar-pink">LA</div>
+                        <span class="availability available">
+                            <i class="fas fa-circle"></i> Available
+                        </span>
+                    </div>
+
+                    <div class="doctor-card-info">
+                        <h3>Dr. Lisa Anderson</h3>
+                        <p class="specialty">Pediatrics</p>
+
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                            <span><i class="fas fa-user"></i> 9 years</span>
+                        </div>
+
+                        <p class="doctor-description">
+                            Pediatrician providing child health care,
+                            wellness checkups and vaccinations.
+                        </p>
+
+                        <div class="doctor-bottom">
+                            <div class="doctor-price">
+                                <span>Consultation</span>
+                                <strong>₹350</strong>
+                            </div>
+
+                            <button class="book-doctor-btn"
+                                    data-doctor="Dr. Lisa Anderson"
+                                    data-department="Pediatrics">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCTOR 6 -->
+                <div class="doctor-card"
+                     data-name="James Wilson"
+                     data-department="General Medicine">
+
+                    <div class="doctor-card-top">
+                        <div class="doctor-avatar avatar-teal">JW</div>
+                        <span class="availability available">
+                            <i class="fas fa-circle"></i> Available
+                        </span>
+                    </div>
+
+                    <div class="doctor-card-info">
+                        <h3>Dr. James Wilson</h3>
+                        <p class="specialty">General Medicine</p>
+
+                        <div class="doctor-meta">
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                            <span><i class="fas fa-user"></i> 7 years</span>
+                        </div>
+
+                        <p class="doctor-description">
+                            General physician providing primary care,
+                            diagnosis and preventive health services.
+                        </p>
+
+                        <div class="doctor-bottom">
+                            <div class="doctor-price">
+                                <span>Consultation</span>
+                                <strong>₹300</strong>
+                            </div>
+
+                            <button class="book-doctor-btn"
+                                    data-doctor="Dr. James Wilson"
+                                    data-department="General Medicine">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="no-doctors" id="noDoctors" style="display:none;">
+                <i class="fas fa-user-doctor"></i>
+                <h3>No doctors found</h3>
+                <p>Try changing your search or department filter.</p>
+            </div>
+
+            <footer class="dashboard-footer">
+                © 2026 MediCare. All rights reserved.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="bookingModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeBooking">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <h2>Book Appointment</h2>
+        <p class="modal-subtitle">
+            Fill in the details to request an appointment.
+        </p>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+                <label>Doctor</label>
+                <input type="text" id="bookingDoctor" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input type="text" id="bookingDepartment" readonly>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" id="bookingTime" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Reason for Appointment</label>
+                <textarea id="bookingReason"
+                          rows="3"
+                          placeholder="Describe your reason..."
+                          required></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button"
+                        class="secondary-btn"
+                        id="bookingCancel">
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-calendar-check"></i>
+                    Confirm Booking
                 </button>
             </div>
 
-            <!-- DOCTOR 2 -->
-            <div class="doctor-card">
-                <img src="https://i.pravatar.cc/200?img=12" alt="Doctor">
+        </form>
+    </div>
+</div>
 
-                <h3>Dr. Rahul Mehta</h3>
-                <p class="specialization">Cardiologist</p>
+<script src="{{ url_for('static', filename='js/patient/doctor.js') }}"></script>
 
-                <div class="doctor-rating">
-                    <i class="fa-solid fa-star"></i> 4.9
-                    <span>(95 reviews)</span>
-                </div>
-
-                <p class="doctor-meta">
-                    <i class="fa-solid fa-location-dot"></i> Kochi
-                </p>
-
-                <p class="doctor-meta">
-                    <i class="fa-solid fa-clock"></i>
+</body>
+</html>
